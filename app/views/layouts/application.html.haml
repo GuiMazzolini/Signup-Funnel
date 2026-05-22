@@ -1,0 +1,21 @@
+!!!
+%html
+  %head
+    %meta{ charset: "utf-8" }
+    %title Signup Funnel
+    %meta{ name: "viewport", content: "width=device-width,initial-scale=1" }
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "application", "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body
+    %header.site-header
+      .container
+        %h1.site-title
+          = link_to "Signup Funnel", root_path
+    %main.site-main
+      .container
+        = yield
+    %footer.site-footer
+      .container
+        %p © #{Date.current.year} Signup Funnel
