@@ -1,4 +1,4 @@
-example_id                             | status | run_time        |
--------------------------------------- | ------ | --------------- |
-./spec/features/home_page_spec.rb[1:1] | passed | 0.22426 seconds |
-./spec/requests/pages_spec.rb[1:1:1]   | passed | 0.03033 seconds |
+example_id                                | status | run_time        |
+----------------------------------------- | ------ | --------------- |
+./spec/features/landing_page_spec.rb[1:1] | passed | 0.19992 seconds |
+./spec/requests/home_spec.rb[1:1:1]       | passed | 0.03648 seconds |

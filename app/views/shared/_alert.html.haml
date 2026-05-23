@@ -1,0 +1,3 @@
+-# locals: message:, type: (optional, default "info")
+.alert{ class: "alert-#{local_assigns.fetch(:type, 'info')}" }
+  %p= message
