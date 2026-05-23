@@ -1,0 +1,19 @@
+.signup-funnel
+  = render "progress", current_step: 3
+
+  %section.signup-card
+    %h1.signup-card__title Review your details
+    %p.signup-card__subtitle Step 3 of 3 — Confirm everything looks correct
+
+    %dl.review-list
+      %dt Email
+      %dd= @signup.email
+      %dt Name
+      %dd= @signup.name
+      %dt Subject interest
+      %dd= @signup.interest
+
+    = form_with scope: :signup, url: signup_step3_path, method: :post, local: true, class: "signup-form" do |f|
+      .form-actions
+        = link_to "Back", signup_step2_path, class: "btn btn-secondary"
+        = f.submit "Confirm signup", class: "btn btn-primary"

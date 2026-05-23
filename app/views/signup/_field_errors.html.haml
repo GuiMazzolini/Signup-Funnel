@@ -1,0 +1,5 @@
+-# locals: signup:, field:
+- errors = signup.errors[field]
+- if errors.any?
+  .field-error{ id: "#{field}-error", role: "alert" }
+    = errors.to_sentence

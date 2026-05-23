@@ -15,6 +15,10 @@
           = link_to "Signup Funnel", root_path
     %main.site-main
       .container
+        - if flash[:notice]
+          .flash.flash--notice= flash[:notice]
+        - if flash[:alert]
+          .flash.flash--alert= flash[:alert]
         = yield
     %footer.site-footer
       .container

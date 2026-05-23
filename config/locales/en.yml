@@ -1,2 +1,8 @@
 en:
   hello: "Hello world"
+  activemodel:
+    attributes:
+      signup_data:
+        email: "Email"
+        name: "Name"
+        interest: "Subject interest"

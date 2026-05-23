@@ -1,0 +1,10 @@
+-# locals: current_step: (1, 2, or 3)
+%nav.signup-progress{ aria: { label: "Signup progress" } }
+  %ol.signup-progress__list
+    - [ [1, "Email"], [2, "Profile"], [3, "Review"] ].each do |step, label|
+      - item_class = "signup-progress__item"
+      - item_class += " signup-progress__item--current" if step == current_step
+      - item_class += " signup-progress__item--done" if step < current_step
+      %li{ class: item_class }
+        %span.signup-progress__number= step
+        %span.signup-progress__label= label

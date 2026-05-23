@@ -1,0 +1,7 @@
+-# Summary of all validation errors (shown above the form)
+- if signup.errors.any?
+  .form-errors{ role: "alert", aria: { live: "polite" } }
+    %h2.form-errors__title There #{signup.errors.count == 1 ? 'is' : 'are'} #{signup.errors.count} #{'error'.pluralize(signup.errors.count)}
+    %ul.form-errors__list
+      - signup.errors.full_messages.each do |message|
+        %li= message

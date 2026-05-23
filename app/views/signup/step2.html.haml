@@ -1,0 +1,34 @@
+.signup-funnel
+  = render "progress", current_step: 2
+
+  %section.signup-card
+    %h1.signup-card__title Tell us about you
+    %p.signup-card__subtitle Step 2 of 3 — Name and subject interest
+
+    = render "errors", signup: @signup
+
+    = form_with scope: :signup, url: signup_step2_path, method: :post, local: true, class: "signup-form" do |f|
+      .form-field{ class: ("form-field--invalid" if @signup.errors[:name].any?) }
+        = f.label :name, "Full name"
+        = f.text_field :name,
+          required: true,
+          autofocus: @signup.errors[:name].any? || @signup.name.blank?,
+          placeholder: "Your name",
+          value: @signup.name,
+          aria: { invalid: @signup.errors[:name].any?,
+                  describedby: (@signup.errors[:name].any? ? "name-error" : nil) }
+        = render "field_errors", signup: @signup, field: :name
+
+      .form-field{ class: ("form-field--invalid" if @signup.errors[:interest].any?) }
+        = f.label :interest, "Subject interest"
+        = f.select :interest,
+          options_for_select(SignupData::INTERESTS, @signup.interest),
+          { include_blank: "Choose a subject" },
+          required: true,
+          aria: { invalid: @signup.errors[:interest].any?,
+                  describedby: (@signup.errors[:interest].any? ? "interest-error" : nil) }
+        = render "field_errors", signup: @signup, field: :interest
+
+      .form-actions
+        = link_to "Back", signup_step1_path, class: "btn btn-secondary"
+        = f.submit "Continue", class: "btn btn-primary"

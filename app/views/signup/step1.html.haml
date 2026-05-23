@@ -1,0 +1,23 @@
+.signup-funnel
+  = render "progress", current_step: 1
+
+  %section.signup-card
+    %h1.signup-card__title Create your account
+    %p.signup-card__subtitle Step 1 of 3 — Enter your email
+
+    = render "errors", signup: @signup
+
+    = form_with scope: :signup, url: signup_step1_path, method: :post, local: true, class: "signup-form" do |f|
+      .form-field{ class: ("form-field--invalid" if @signup.errors[:email].any?) }
+        = f.label :email, "Email address"
+        = f.email_field :email,
+          required: true,
+          autofocus: @signup.errors[:email].any? || @signup.email.blank?,
+          placeholder: "you@example.com",
+          value: @signup.email,
+          aria: { invalid: @signup.errors[:email].any?,
+                  describedby: (@signup.errors[:email].any? ? "email-error" : nil) }
+        = render "field_errors", signup: @signup, field: :email
+
+      .form-actions
+        = f.submit "Continue", class: "btn btn-primary"

@@ -1,4 +1,17 @@
-example_id                                | status | run_time        |
------------------------------------------ | ------ | --------------- |
-./spec/features/landing_page_spec.rb[1:1] | passed | 0.19992 seconds |
-./spec/requests/home_spec.rb[1:1:1]       | passed | 0.03648 seconds |
+example_id                                 | status | run_time        |
+------------------------------------------ | ------ | --------------- |
+./spec/features/landing_page_spec.rb[1:1]  | passed | 0.02198 seconds |
+./spec/features/signup_funnel_spec.rb[1:1] | passed | 0.19727 seconds |
+./spec/features/signup_funnel_spec.rb[1:2] | passed | 0.03048 seconds |
+./spec/features/signup_funnel_spec.rb[1:3] | passed | 0.19899 seconds |
+./spec/features/signup_funnel_spec.rb[1:4] | passed | 0.10145 seconds |
+./spec/models/signup_data_spec.rb[1:1:1]   | passed | 0.00514 seconds |
+./spec/models/signup_data_spec.rb[1:1:2]   | passed | 0.00165 seconds |
+./spec/models/signup_data_spec.rb[1:1:3]   | passed | 0.02191 seconds |
+./spec/models/signup_data_spec.rb[1:2:1]   | passed | 0.01451 seconds |
+./spec/models/signup_data_spec.rb[1:2:2]   | passed | 0.0021 seconds  |
+./spec/models/signup_data_spec.rb[1:2:3]   | passed | 0.00079 seconds |
+./spec/requests/home_spec.rb[1:1:1]        | passed | 0.02938 seconds |
+./spec/requests/signup_spec.rb[1:1:1]      | passed | 0.27236 seconds |
+./spec/requests/signup_spec.rb[1:2:1]      | passed | 0.02308 seconds |
+./spec/requests/signup_spec.rb[1:3:1]      | passed | 0.00495 seconds |
