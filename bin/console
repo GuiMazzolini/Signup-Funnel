@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Use Homebrew Ruby 3.3 + Bundler 4 (required by Gemfile.lock)
+export PATH="/usr/local/opt/ruby@3.3/bin:/usr/local/lib/ruby/gems/3.3.0/bin:${PATH}"
+cd "$(dirname "$0")/.." || exit 1
+exec bin/rails console "$@"

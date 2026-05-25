@@ -17,6 +17,23 @@ RSpec.describe "Signup", type: :request do
     end
   end
 
+  describe "POST /signup/step3" do
+    it "persists a Signup record to the database" do
+      post signup_step1_path, params: { signup: { email: "saved@example.com" } }
+      post signup_step2_path, params: { signup: { name: "Sam", interest: "History" } }
+
+      expect {
+        post signup_step3_path
+      }.to change(Signup, :count).by(1)
+
+      expect(Signup.last).to have_attributes(
+        email: "saved@example.com",
+        name: "Sam",
+        interest: "History"
+      )
+    end
+  end
+
   describe "GET /signup/step2" do
     it "redirects without step 1 data" do
       get signup_step2_path

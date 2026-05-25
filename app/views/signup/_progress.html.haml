@@ -1,10 +1,20 @@
 -# locals: current_step: (1, 2, or 3)
-%nav.signup-progress{ aria: { label: "Signup progress" } }
-  %ol.signup-progress__list
-    - [ [1, "Email"], [2, "Profile"], [3, "Review"] ].each do |step, label|
-      - item_class = "signup-progress__item"
-      - item_class += " signup-progress__item--current" if step == current_step
-      - item_class += " signup-progress__item--done" if step < current_step
-      %li{ class: item_class }
-        %span.signup-progress__number= step
-        %span.signup-progress__label= label
+- percent = (current_step / 3.0 * 100).round
+.signup-progress-indicator{
+  data: {
+    signup_progress: true,
+    current_step: current_step,
+    total_steps: 3
+  }
+}
+  %p.signup-progress-indicator__text{ data: { signup_progress_text: true } }
+    Step #{current_step} of 3
+  .signup-progress-indicator__track{
+    data: { signup_progress_track: true },
+    role: "progressbar",
+    aria: { valuenow: current_step, valuemin: 1, valuemax: 3, label: "Signup progress" }
+  }
+    .signup-progress-indicator__fill{
+      data: { signup_progress_fill: true },
+      style: "width: #{percent}%"
+    }

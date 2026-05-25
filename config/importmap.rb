@@ -1,4 +1,5 @@
 pin "application"
+pin "signup_progress", to: "signup_progress.js"
 pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
