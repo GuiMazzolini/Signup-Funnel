@@ -3,10 +3,6 @@ class SignupController < ApplicationController
   before_action :require_step1_complete, only: %i[step2 create_step2 step3 create_step3]
   before_action :require_step2_complete, only: %i[step3 create_step3]
 
-  def step1
-    store_cta_variant_from_params
-  end
-
   def create_step1
     @signup.assign_attributes(step1_params)
 
@@ -45,12 +41,11 @@ class SignupController < ApplicationController
       email: @signup.email,
       name: @signup.name,
       interest: @signup.interest,
-      cta_variant: session[:cta_variant].presence || "control"
+      cta_variant: current_cta_variant
     )
 
     if signup_record.save
       session.delete(:signup)
-      session.delete(:cta_variant)
       redirect_to signup_complete_path, notice: "Welcome! Your signup is complete."
     else
       flash.now[:alert] = "We could not save your signup. Please try again."
@@ -89,11 +84,5 @@ class SignupController < ApplicationController
 
   def step2_params
     params.require(:signup).permit(:name, :interest)
-  end
-
-  def store_cta_variant_from_params
-    return if params[:variant].blank?
-
-    session[:cta_variant] = params[:variant] if Signup::CTA_VARIANTS.include?(params[:variant])
   end
 end

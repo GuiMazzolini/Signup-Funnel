@@ -2,7 +2,7 @@ require "rails_helper"
 
 RSpec.describe "Signup funnel", type: :feature do
   it "completes all three steps" do
-    visit signup_step1_path
+    visit signup_step1_path(variant: "control")
 
     expect(page).to have_css("[data-signup-progress]")
     expect(page).to have_content("Step 1 of 3")

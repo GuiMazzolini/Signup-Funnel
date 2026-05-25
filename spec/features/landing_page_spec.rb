@@ -8,6 +8,8 @@ RSpec.describe "Landing page", type: :feature do
     expect(page).to have_content("Flexible learning")
     expect(page).to have_content("Expert content")
     expect(page).to have_content("Track progress")
-    expect(page).to have_link("Start Learning Free")
+    expect(
+      CtaVariantAssignment::CTA_LABELS.values.any? { |label| page.has_link?(label) }
+    ).to be true
   end
 end
