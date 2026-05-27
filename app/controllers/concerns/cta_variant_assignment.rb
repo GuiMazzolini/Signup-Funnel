@@ -23,6 +23,8 @@ module CtaVariantAssignment
     end
 
     set_cta_variant_cookie(variant) if cookies[:cta_variant] != variant
+    assign_visitor_token
+    track_unique_visitor!(variant)
 
     @cta_variant = variant
     @cta_label = CTA_LABELS.fetch(variant)
@@ -33,8 +35,7 @@ module CtaVariantAssignment
   end
 
   def valid_cta_cookie?
-    cookies[:cta_variant].present? &&
-      Signup::CTA_VARIANTS.include?(cookies[:cta_variant])
+    cookies[:cta_variant].present? && Signup::CTA_VARIANTS.include?(cookies[:cta_variant])
   end
 
   def set_cta_variant_cookie(variant)
@@ -46,7 +47,24 @@ module CtaVariantAssignment
     }
   end
 
+  def assign_visitor_token
+    return if cookies[:visitor_token].present?
+
+    cookies[:visitor_token] = {
+      value: SecureRandom.hex(16),
+      expires: 1.year.from_now,
+      httponly: true,
+      same_site: :lax
+    }
+  end
+
+  def track_unique_visitor!(variant)
+    Visitor.find_or_create_by!(visitor_token: cookies[:visitor_token]) do |visitor|
+      visitor.cta_variant = variant
+    end
+  end
+
   def current_cta_variant
-    cookies[:cta_variant]
+    cookies[:cta_variant] || "control"
   end
 end

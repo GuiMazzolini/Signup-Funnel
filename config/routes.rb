@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   root "home#index"
+  get "dashboard", to: "dashboard#index"
 
   scope :signup, as: :signup, controller: :signup do
     get  "step1", action: :step1

@@ -1,0 +1,76 @@
+- content_for :head do
+  %script{ src: "https://cdn.jsdelivr.net/npm/chart.js", defer: true }
+
+.dashboard
+  %header.dashboard__header
+    %h1 Dashboard
+    %p.dashboard__subtitle Conversion analytics overview
+
+  .dashboard-stats
+    .dashboard-stat
+      %p.dashboard-stat__label Total visitors
+      %p.dashboard-stat__value= @total_visitors
+    .dashboard-stat
+      %p.dashboard-stat__label Total signups
+      %p.dashboard-stat__value= @total_signups
+    .dashboard-stat
+      %p.dashboard-stat__label Conversion rate
+      %p.dashboard-stat__value= "#{@overall_conversion_rate}%"
+
+  %section.dashboard-panel
+    %h2.dashboard-panel__title Conversion by CTA variant
+    %table.dashboard-table
+      %thead
+        %tr
+          %th Variant
+          %th Visitors
+          %th Signups
+          %th Conversion Rate
+      %tbody
+        - @variant_rows.each do |row|
+          %tr
+            %td= row[:label]
+            %td= row[:visitors]
+            %td= row[:signups]
+            %td= "#{row[:conversion_rate]}%"
+
+  %section.dashboard-panel
+    %h2.dashboard-panel__title Variant conversion bar chart
+    %canvas#conversionByVariantChart{ width: "600", height: "300" }
+
+:javascript
+  document.addEventListener("DOMContentLoaded", function () {
+    const canvas = document.getElementById("conversionByVariantChart");
+    if (!canvas || typeof Chart === "undefined") return;
+
+    const labels = #{raw(@variant_rows.map { |r| r[:label] }.to_json)};
+    const rates = #{raw(@variant_rows.map { |r| r[:conversion_rate] }.to_json)};
+
+    new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Conversion Rate (%)",
+          data: rates,
+          backgroundColor: ["#2563eb", "#1d4ed8", "#3b82f6"],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "Conversion Rate (%)"
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+  });

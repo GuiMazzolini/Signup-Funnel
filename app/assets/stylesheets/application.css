@@ -259,6 +259,10 @@ body {
   text-align: center;
 }
 
+.signup-card--success .form-actions {
+  justify-content: center;
+}
+
 .signup-card__title {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
@@ -359,4 +363,85 @@ body {
 .review-list dd {
   margin: 0;
   color: var(--color-muted);
+}
+
+/* Dashboard */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboard__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dashboard__header h1 {
+  margin: 0;
+}
+
+.dashboard__subtitle {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-stat {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-stat__label {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.dashboard-stat__value {
+  margin: 0.35rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.dashboard-panel {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.dashboard-panel__title {
+  margin: 0 0 1rem;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.dashboard-table th {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 800px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
 }

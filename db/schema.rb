@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_05_25_132407) do
+ActiveRecord::Schema[7.2].define(version: 2026_05_27_141254) do
   create_table "signups", force: :cascade do |t|
     t.string "email", null: false
     t.string "name", null: false
@@ -19,5 +19,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_05_25_132407) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_signups_on_email"
+  end
+
+  create_table "visitors", force: :cascade do |t|
+    t.string "visitor_token", null: false
+    t.string "cta_variant", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cta_variant"], name: "index_visitors_on_cta_variant"
+    t.index ["visitor_token"], name: "index_visitors_on_visitor_token", unique: true
   end
 end

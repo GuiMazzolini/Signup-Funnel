@@ -24,6 +24,6 @@
 
   %section.landing-cta
     = link_to @cta_label,
-      signup_step1_path,
+      signup_step1_path(variant: @cta_variant),
       class: "btn btn-primary btn-lg",
       data: { cta_variant: @cta_variant }

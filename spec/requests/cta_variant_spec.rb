@@ -2,11 +2,12 @@ require "rails_helper"
 
 RSpec.describe "CTA variant assignment", type: :request do
   describe "GET /" do
-    it "assigns a random variant cookie on first visit" do
+    it "assigns random CTA and visitor cookies on first visit" do
       get root_path
 
       expect(response).to have_http_status(:success)
       expect(cookies[:cta_variant]).to be_in(Signup::CTA_VARIANTS)
+      expect(cookies[:visitor_token]).to be_present
     end
 
     it "keeps the same variant when cookie is already set" do
@@ -23,7 +24,7 @@ RSpec.describe "CTA variant assignment", type: :request do
       expect(response.body).to include("Start Learning Free")
     end
 
-    it "shows the B variant CTA label" do
+    it "shows the C variant CTA label" do
       cookies[:cta_variant] = "variant_b"
       get root_path
 
