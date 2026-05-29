@@ -1,10 +1,11 @@
 example_id                                 | status | run_time        |
 ------------------------------------------ | ------ | --------------- |
 ./spec/features/landing_page_spec.rb[1:1]  | passed | 0.4421 seconds  |
-./spec/features/signup_funnel_spec.rb[1:1] | passed | 0.32971 seconds |
-./spec/features/signup_funnel_spec.rb[1:2] | passed | 0.03035 seconds |
-./spec/features/signup_funnel_spec.rb[1:3] | passed | 0.26888 seconds |
-./spec/features/signup_funnel_spec.rb[1:4] | passed | 0.07018 seconds |
+./spec/features/signup_funnel_spec.rb[1:1] | passed | 0.31282 seconds |
+./spec/features/signup_funnel_spec.rb[1:2] | passed | 0.11068 seconds |
+./spec/features/signup_funnel_spec.rb[1:3] | passed | 0.38663 seconds |
+./spec/features/signup_funnel_spec.rb[1:4] | passed | 0.13194 seconds |
+./spec/features/signup_funnel_spec.rb[1:5] | passed | 0.29148 seconds |
 ./spec/models/signup_data_spec.rb[1:1:1]   | passed | 0.00441 seconds |
 ./spec/models/signup_data_spec.rb[1:1:2]   | passed | 0.00199 seconds |
 ./spec/models/signup_data_spec.rb[1:1:3]   | passed | 0.00354 seconds |
